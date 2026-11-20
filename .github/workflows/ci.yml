@@ -1,9 +1,10 @@
 name: CI
 
+# Release tags only (Boss 2026-11-21: no CI on push to main).
 on:
   push:
-    branches: [main]
-  pull_request:
+    tags: ["v*"]
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
